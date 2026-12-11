@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,62 +6,319 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
 <title>Mi taquilla</title>
+
 <style>
-:root{--black:#101010;--panel:#202020;--red:#ff4054;--red-dark:#70252e;--white:#fff;--muted:#bdbdbd}
-*{box-sizing:border-box}
-body{margin:0;padding:18px 12px 28px;font-family:system-ui,sans-serif;background:var(--black);color:var(--white)}
-main{max-width:720px;margin:0 auto}
-header{text-align:center;margin:8px 0 18px}
-h1{font-size:30px;margin:0;color:white}
-header p{color:var(--muted);font-size:14px}
-.status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px;background:var(--panel);border:1px solid #393939;border-radius:12px;margin-bottom:16px}
-#status-text{font-weight:700;font-size:16px}
-#hint{color:var(--muted);font-size:12px;margin-top:4px}
-.actions{display:flex;align-items:center;gap:8px}
-#cancel,#donate{border:1px solid var(--red);border-radius:9px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap}
-#cancel{background:var(--red);color:white}
-#cancel:disabled{opacity:.4;cursor:not-allowed}
-#donate{background:var(--panel);color:white}
-#donate:active{background:var(--red-dark)}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 2px 9px}
-#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.locker{min-width:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:2px solid var(--red-dark);border-radius:8px;background:var(--panel);color:white;font-size:clamp(17px,4.5vw,23px);font-weight:700;cursor:pointer}
-.locker:active{transform:scale(.96)}
-.locker.selected{background:var(--red);color:white;border-color:var(--red)}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
-@media(min-width:600px){body{padding:28px 20px}#grid{gap:9px}}
+:root {
+  --black: #101010;
+  --panel: #202020;
+  --red: #ff4054;
+  --red-dark: #70252e;
+  --white: #ffffff;
+  --muted: #bdbdbd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px 12px 28px;
+  font-family: system-ui, sans-serif;
+  background: var(--black);
+  color: var(--white);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin: 8px 0 18px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 0;
+  color: white;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid #393939;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+#status-text {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+#hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cancel, #donate {
+  border: 1px solid var(--red);
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#cancel {
+  background: var(--red);
+  color: white;
+}
+
+#cancel:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+#donate {
+  background: var(--panel);
+  color: white;
+}
+
+#donate:active {
+  background: var(--red-dark);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 2px 9px;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.locker {
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--red-dark);
+  border-radius: 8px;
+  background: var(--panel);
+  color: white;
+  font-size: clamp(17px, 4.5vw, 23px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.locker:active {
+  transform: scale(.96);
+}
+
+.locker.selected {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+@media (min-width: 600px) {
+  body { padding: 28px 20px; }
+  #grid { gap: 9px; }
+}
 </style>
 </head>
-<body><main>
-<header><h1>MI TAQUILLA</h1><p>Selecciona tu número de taquilla</p></header>
+
+<body>
+<main>
+
+<header>
+  <h1>MI TAQUILLA</h1>
+  <p>Selecciona tu número de taquilla</p>
+</header>
+
 <section class="status" aria-live="polite">
-<div><div id="status-text">No hay ninguna taquilla utilizada</div><div id="hint">Pulsa un número para seleccionarlo</div></div>
-<div class="actions">
-<button id="cancel" type="button" disabled>Cancelar</button>
-<a id="donate" href="https://gofund.me/67c6cf099" target="_blank" rel="noopener noreferrer">Donar</a>
-</div></section>
-<div class="meta"><span>Taquillas 1–500</span><span id="count">0 / 500 seleccionadas</span></div>
+
+  <div>
+    <div id="status-text">
+      No hay ninguna taquilla utilizada
+    </div>
+    <div id="hint">
+      Pulsa un número para seleccionarlo
+    </div>
+  </div>
+
+  <div class="actions">
+
+    <button id="cancel" type="button" disabled>
+      Cancelar
+    </button>
+
+    <a
+      id="donate"
+      href="https://gofund.me/67c6cf099"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Donar
+    </a>
+
+  </div>
+</section>
+
+<div class="meta">
+  <span>Taquillas 1–500</span>
+  <span id="count">0 / 500 seleccionadas</span>
+</div>
+
 <section id="grid" aria-label="Números de taquilla"></section>
-<footer>La selección se guarda automáticamente en este dispositivo.</footer>
+
+<footer>
+  La selección se guarda automáticamente en este dispositivo.
+</footer>
+
 </main>
+
 <script>
 (() => {
-const storageKey="mi-taquilla-seleccion-v1",grid=document.getElementById("grid"),statusText=document.getElementById("status-text"),hint=document.getElementById("hint"),cancel=document.getElementById("cancel"),count=document.getElementById("count");
-let selected=null;
-try{const saved=Number(localStorage.getItem(storageKey));if(Number.isInteger(saved)&&saved>=1&&saved<=500)selected=saved;}catch(_){}
-const buttons=[];
-for(let number=1;number<=500;number++){
-const button=document.createElement("button");button.type="button";button.className="locker";button.textContent=number;
-button.addEventListener("click",()=>{selected=number;try{localStorage.setItem(storageKey,String(number));}catch(_){}render();});
-buttons.push(button);grid.appendChild(button);
-}
-function render(){
-statusText.textContent=selected===null?"No hay ninguna taquilla utilizada":"Taquilla utilizada número "+selected;
-hint.textContent=selected===null?"Pulsa un número para seleccionarlo":"Tu taquilla está guardada";
-cancel.disabled=selected===null;count.textContent=(selected===null?0:1)+" / 500 seleccionadas";
-buttons.forEach((button,index)=>{const active=selected===index+1;button.classList.toggle("selected",active);button.setAttribute("aria-pressed",String(active));});
-}
-cancel.addEventListener("click",()=>{selected=null;try{localStorage.removeItem(storageKey);}catch(_){}render();});
-render();
+
+  const storageKey = "mi-taquilla-seleccion-v1";
+
+  const grid = document.getElementById("grid");
+  const statusText = document.getElementById("status-text");
+  const hint = document.getElementById("hint");
+  const cancel = document.getElementById("cancel");
+  const count = document.getElementById("count");
+
+  let selected = null;
+
+  // Recuperar selección guardada
+  try {
+    const saved = Number(localStorage.getItem(storageKey));
+
+    if (
+      Number.isInteger(saved) &&
+      saved >= 1 &&
+      saved <= 500
+    ) {
+      selected = saved;
+    }
+  } catch (_) {}
+
+  const buttons = [];
+
+  // Crear las 500 taquillas
+  for (let number = 1; number <= 500; number++) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "locker";
+    button.textContent = number;
+
+    button.addEventListener("click", () => {
+
+      selected = number;
+
+      try {
+        localStorage.setItem(
+          storageKey,
+          String(number)
+        );
+      } catch (_) {}
+
+      render();
+    });
+
+    buttons.push(button);
+    grid.appendChild(button);
+  }
+
+  // Actualizar pantalla
+  function render() {
+
+    statusText.textContent =
+      selected === null
+        ? "No hay ninguna taquilla utilizada"
+        : "Taquilla utilizada número " + selected;
+
+    hint.textContent =
+      selected === null
+        ? "Pulsa un número para seleccionarlo"
+        : "Tu taquilla está guardada";
+
+    cancel.disabled = selected === null;
+
+    count.textContent =
+      (selected === null ? 0 : 1) +
+      " / 500 seleccionadas";
+
+    buttons.forEach((button, index) => {
+
+      const active = selected === index + 1;
+
+      button.classList.toggle(
+        "selected",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+    });
+  }
+
+  // Cancelar selección
+  cancel.addEventListener("click", () => {
+
+    selected = null;
+
+    try {
+      localStorage.removeItem(storageKey);
+    } catch (_) {}
+
+    render();
+  });
+
+  // Mostrar selección inicial
+  render();
+
 })();
-</script></body></html>
+</script>
+
+</body>
+</html>
